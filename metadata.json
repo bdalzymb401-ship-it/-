@@ -1,0 +1,6 @@
+{
+  "name": "DroidCraft",
+  "description": "A refined bilingual (Arabic & English) Android app builder studio with visual drag-free screen design, real-time Material 3 preview, Jetpack Compose code generation, cloud project sync, and AI-powered app architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

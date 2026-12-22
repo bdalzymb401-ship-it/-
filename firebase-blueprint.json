@@ -1,0 +1,182 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user studio preferences and profile metadata synced per Google account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the studio."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["ar", "en"],
+          "description": "Active interface language code."
+        },
+        "themeMode": {
+          "type": "string",
+          "enum": ["dark", "light", "system"],
+          "description": "Studio color theme preference."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "themeMode", "createdAt", "updatedAt"]
+    },
+    "AppProject": {
+      "title": "AppProject",
+      "description": "User-authored Android application project containing theme tokens, Gradle settings, and visual screen blueprints.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "nameEn": {
+          "type": "string",
+          "description": "English application name."
+        },
+        "nameAr": {
+          "type": "string",
+          "description": "Arabic application name."
+        },
+        "packageName": {
+          "type": "string",
+          "description": "Android reverse-DNS package identifier."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short project summary."
+        },
+        "templateKey": {
+          "type": "string",
+          "description": "Origin template key."
+        },
+        "minSdk": {
+          "type": "integer",
+          "description": "Minimum Android SDK API level."
+        },
+        "targetSdk": {
+          "type": "integer",
+          "description": "Target Android SDK API level."
+        },
+        "versionName": {
+          "type": "string",
+          "description": "Semantic version name."
+        },
+        "versionCode": {
+          "type": "integer",
+          "description": "Numeric version code."
+        },
+        "paletteKey": {
+          "type": "string",
+          "description": "Selected Material 3 palette preset key."
+        },
+        "darkPreview": {
+          "type": "boolean",
+          "description": "Whether the live preview renders in dark mode."
+        },
+        "rtlPreview": {
+          "type": "boolean",
+          "description": "Whether the live preview renders right-to-left."
+        },
+        "screens": {
+          "type": "array",
+          "description": "Bounded list of visual screen blueprint maps (max 12)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "nameEn",
+        "nameAr",
+        "packageName",
+        "templateKey",
+        "minSdk",
+        "targetSdk",
+        "versionName",
+        "versionCode",
+        "paletteKey",
+        "darkPreview",
+        "rtlPreview",
+        "screens",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiGenerationRecord": {
+      "title": "AiGenerationRecord",
+      "description": "History entry of an AI App Architect blueprint generation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "User prompt submitted to the AI Architect."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["ar", "en"],
+          "description": "Prompt language code."
+        },
+        "resultTitle": {
+          "type": "string",
+          "description": "Generated app or screen title."
+        },
+        "resultSummary": {
+          "type": "string",
+          "description": "Short summary of the generated blueprint."
+        },
+        "screenCount": {
+          "type": "integer",
+          "description": "Number of screens produced."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": ["userId", "prompt", "language", "resultTitle", "screenCount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user studio preferences isolated by Firebase Auth UID."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/AppProject" },
+      "description": "Per-user Android app builder projects."
+    },
+    "/users/{userId}/ai_generations/{generationId}": {
+      "schema": { "$ref": "#/entities/AiGenerationRecord" },
+      "description": "Per-user AI App Architect generation history."
+    }
+  }
+}
